@@ -1,7 +1,96 @@
+import { useState } from "react";
+
+const initialFormData = {
+  name: "",
+  image: "",
+  price: "",
+  description: "",
+  email: "",
+};
+
 function ProductForm() {
+  const [formData, setFormData] = useState(initialFormData);
+  const [errors, setErrors] = useState({
+    name: "",
+    image: "",
+    price: "",
+    description: "",
+    email: "",
+  });
+
+  const handleFormFieldChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });  
+  }
+
+  const validateForm = () => {
+    const newErrors = {
+      name: "",
+      image: "",
+      price: "",
+      description: "",
+      email: "",
+    };
+
+    // ตรวจสอบ name
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required.";
+    }
+
+    // ตรวจสอบ image
+    if (!formData.image.trim()) {
+      newErrors.image = "Image is required.";
+    }
+
+    // ตรวจสอบ price
+    if (!formData.price.toString().trim()) {
+      newErrors.price = "Price is required.";
+    } else if (parseFloat(formData.price) < 0) {
+      newErrors.price = "Price cannot be less than 0.";
+    }
+
+    // ตรวจสอบ description
+    if (!formData.description.trim()) {
+      newErrors.description = "Description is required.";
+    }
+
+    // ตรวจสอบ email
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        newErrors.email = "Invalid email format.";
+      }
+    }
+
+    setErrors(newErrors);
+
+    // ตรวจสอบว่ามี error หรือไม่
+    const hasErrors = Object.values(newErrors).some(error => error !== "");
+    return !hasErrors;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    if (validateForm()) {
+      // ถ้าข้อมูลถูกต้อง ให้ submit
+      alert(JSON.stringify(formData));
+      setFormData(initialFormData);
+      setErrors({
+        name: "",
+        image: "",
+        price: "",
+        description: "",
+        email: "",
+      });
+    }
+  };
+
   return (
-    <form className="post-form">
+    <form className="post-form" onSubmit={handleSubmit}>
       <h1>Create Product Form</h1>
+      {/* name input */}
       <div className="input-container">
         <label>
           Name
@@ -10,10 +99,13 @@ function ProductForm() {
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            value={formData.name}
+            onChange={handleFormFieldChange}
           />
         </label>
+        {errors.name && <div className="error-message">{errors.name}</div>}
       </div>
+      {/* image url input */}
       <div className="input-container">
         <label>
           Image Url
@@ -22,10 +114,13 @@ function ProductForm() {
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            value={formData.image}
+            onChange={handleFormFieldChange}
           />
         </label>
+        {errors.image && <div className="error-message">{errors.image}</div>}
       </div>
+      {/* price input */}
       <div className="input-container">
         <label>
           Price
@@ -34,10 +129,13 @@ function ProductForm() {
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            value={formData.price}
+            onChange={handleFormFieldChange}
           />
         </label>
+        {errors.price && <div className="error-message">{errors.price}</div>}
       </div>
+      {/* description input */}
       <div className="input-container">
         <label>
           Description
@@ -46,12 +144,15 @@ function ProductForm() {
             name="description"
             type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            value={formData.description}
+            onChange={handleFormFieldChange}
             rows={4}
             cols={30}
           />
         </label>
+        {errors.description && <div className="error-message">{errors.description}</div>}
       </div>
+      {/* users email input */}
       <div className="input-container">
         <label>
           User's email
@@ -60,10 +161,13 @@ function ProductForm() {
             name="email"
             type="email"
             placeholder="Enter your email here"
-            onChange={() => {}}
+            value={formData.email}
+            onChange={handleFormFieldChange}
           />
         </label>
+        {errors.email && <div className="error-message">{errors.email}</div>}
       </div>
+      {/* submit button */}
       <div className="form-actions">
         <button type="submit">Create</button>
       </div>
