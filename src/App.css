@@ -157,3 +157,19 @@ button {
   outline: none;
   border: 5px solid var(--secondary-color);
 }
+
+.input-container {
+  margin-bottom: 24px;
+}
+
+.error-message {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 12px;
+
+  background-color: #8b1d1d;   /* แดงเข้ม */
+  color: #fff;
+
+  border-radius: 8px;
+  font-size: 22px;
+}
